@@ -1,0 +1,68 @@
+{% extends 'cafe/base.html'%}
+{%load static%}
+
+
+{%block head%}
+<link rel="stylesheet" href="{% static 'cafe/css/main.css' %}">
+
+{% endblock head%}
+{% block content%}
+
+    <!-- Hero Section -->
+    <section class="hero-image flex items-center justify-center text-center">
+        <div class="px-4 md:px-0">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 logo-font">Savor the Perfect Brew</h1>
+            <p class="text-xl text-white mb-8 max-w-2xl mx-auto">Experience handcrafted coffee and locally sourced pastries in our cozy café atmosphere.</p>
+            <div class="space-x-4">
+                <button class="bg-amber-600 text-white px-8 py-3 rounded-full hover:bg-amber-700 transition"><A href="menu.html">View Menu</A></button>
+                <button class="bg-white text-amber-800 px-8 py-3 rounded-full hover:bg-gray-100 transition"><a href="bookTable.html">Book a Table</a></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Items Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900 logo-font">Our Featured Creations</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Coffee Card -->
+                  {% for product in products %}
+                <div class="bg-neutral-50 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
+                    <div class="card-image">
+                        <img src="{{ product.image.url }}" alt="Steaming cup of artisanal latte with heart-shaped foam art on wooden table" class="w-full h-64 object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-800">{{ product.name }}</h3>
+                        <p class="text-gray-600 mb-4">{{ product.description }}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-amber-700">${{ product.price }}</span>
+                            <button class="text-amber-700 hover:text-amber-900 font-medium">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-16 bg-amber-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="{% static 'cafe/img/story.jpg' %}" alt="Café interior with rustic wooden tables, exposed brick walls, and warm lighting" class="rounded-lg shadow-lg w-full" />
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold mb-6 text-amber-900 logo-font">Our Story</h2>
+                    <p class="text-gray-700 mb-4">Founded in 2015 by two coffee enthusiasts, The Brew Haven has grown from a small cart to a beloved neighborhood café.</p>
+                    <p class="text-gray-700 mb-6">We source our beans directly from sustainable farms and roast them weekly to ensure maximum freshness and flavor.</p>
+                    <button class="px-6 py-3 bg-amber-700 text-white rounded-full hover:bg-amber-800 transition">Learn More About Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{%endblock content%}

@@ -1,0 +1,101 @@
+{% load static%}
+<!-- Navigation -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-3">
+        <div class="flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <img src="{% static 'cafe/img/logo.jpg' %}" alt="Brew Haven Café logo" class="h-10 w-10 rounded-full">
+                <span class="logo-font text-2xl font-bold text-amber-800">The Brew Haven</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'index' %}" class="text-amber-900 font-medium border-b-2 border-amber-600">Home</a>
+                <a href="{% url 'menu' %}" class="text-gray-700 hover:text-amber-600 transition">Menu</a>
+                <a href="{% url 'about' %}" class="text-gray-700 hover:text-amber-600 transition">About</a>
+                <a href="{% url 'contact' %}" class="text-gray-700 hover:text-amber-600 transition">Contact</a>
+
+
+                <!-- Wishlist Icon -->
+                                <!-- Wishlist Icon in Header -->
+                <div class="relative">
+                    <button id="wishlist-btn" class="relative text-gray-700 hover:text-red-600 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" 
+                            class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 
+                                4.5 0 116.364 6.364L12 21.364l-7.682-7.682a4.5 
+                                4.5 0 010-6.364z"/>
+                        </svg>
+                        <!-- Count Badge -->
+                        <span id="wishlist-count" 
+                            class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                            0
+                        </span>
+                    </button>
+                </div>
+
+                <button class="bg-amber-700 text-white px-4 py-2 rounded-full hover:bg-amber-800 transition">
+                    <a href="{% url 'order' %}">Order Online</a>
+                </button>
+            </div>
+        
+            <!-- Mobile menu button -->
+            <div class="md:hidden flex items-center">
+                <button class="outline-none mobile-menu-button">
+                    <svg class="w-6 h-6 text-gray-500" fill="none" stroke-linecap="round" 
+                         stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-menu hidden md:hidden mt-4 pb-3">
+            <a href="{% url 'index' %}" class="block py-2 px-4 text-sm hover:bg-gray-100 rounded">Home</a>
+            <a href="{% url 'menu' %}" class="block py-2 px-4 text-sm hover:bg-gray-100 rounded">Menu</a>
+            <a href="{% url 'about' %}" class="block py-2 px-4 text-sm hover:bg-gray-100 rounded">About</a>
+            <a href="{% url 'contact' %}" class="block py-2 px-4 text-sm hover:bg-gray-100 rounded">Contact</a>
+            <a href="{% url 'order' %}" class="block py-2 px-4 text-sm bg-amber-100 text-amber-800 rounded">
+            <button class="block w-full text-left py-2 px-4 text-sm bg-amber-700 text-white rounded-full mt-2">Order Online</button>
+        </a></div>
+    </div>
+</nav>
+<!-- Wishlist Slider -->
+<!-- Wishlist Slider -->
+<div id="wishlist-slider" 
+     class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg transform translate-x-full transition-transform duration-300 z-50 overflow-y-auto">
+    
+    <!-- Header -->
+    <div class="p-4 border-b flex justify-between items-center bg-amber-50">
+        <h2 class="text-lg font-bold text-amber-800">My Wishlist</h2>
+        <button id="close-wishlist" 
+                class="text-gray-500 hover:text-red-500 text-2xl font-bold">
+            &times;
+        </button>
+    </div>
+
+    <!-- Wishlist Items -->
+    <div id="wishlist-content" class="p-4 space-y-4">
+        <!-- Example Item (this will be replaced dynamically via AJAX) -->
+        {% for product in wishlist %}
+        <div class="flex items-center bg-gray-50 p-3 rounded-lg shadow-sm">
+            <img src="{{ product.image.url }}" 
+                 alt="{{ product.name }}" 
+                 class="w-16 h-16 object-cover rounded-md mr-4 border">
+            <div class="flex-1">
+                <h3 class="text-sm font-semibold text-gray-800 truncate">{{ product.name }}</h3>
+                <a href="{% url 'product_detail' product.id %}" 
+                   class="mt-2 inline-block bg-amber-600 text-white text-xs px-3 py-1 rounded-full shadow hover:bg-amber-700 transition">
+                    View Product
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-gray-500 text-sm text-center">Your wishlist is empty</p>
+        {% endfor %}
+    </div>
+</div>
+
